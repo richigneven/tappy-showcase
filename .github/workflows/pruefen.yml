@@ -1,0 +1,26 @@
+# Prüft bei jedem Push und Pull Request: Linting, Tests und Build.
+# Ergebnis erscheint auf GitHub als grüner Haken bzw. rotes Kreuz.
+name: Prüfen
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # Ohne Lockfile, genau wie Vercel
+      - run: npm install --no-audit --no-fund
+      - run: npm run lint
+      - run: npm test
+      # Bauen braucht nur Platzhalter, es wird keine Datenbank angesprochen
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: http://localhost:54321
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: platzhalter
+          NEXT_TELEMETRY_DISABLED: 1

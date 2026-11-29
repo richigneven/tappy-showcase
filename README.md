@@ -1,5 +1,7 @@
 # Tappy 🍺
 
+[![Prüfen](https://github.com/richigneven/tappy-showcase/actions/workflows/pruefen.yml/badge.svg)](https://github.com/richigneven/tappy-showcase/actions/workflows/pruefen.yml)
+
 **Kneipen finden, eintragen und bewerten – von Gästen für Gäste.**
 Tappy will dir helfen, den passenden Zapfhahn zu finden: die Eckkneipe um die
 Ecke, den Biergarten für den Sommerabend oder die Bar, die zu deinem Geschmack
@@ -14,7 +16,7 @@ passt.
 > developed by one person directing an AI coding agent (Claude Code) – see
 > [“So ist Tappy entstanden”](#so-ist-tappy-entstanden--arbeiten-mit-ki).
 
-> 📸 *Schaufenster-Stand vom 29.11.2026 (Live-Version af088ce). Entwickelt wird in einem privaten Repo.*
+> 📸 *Schaufenster-Stand vom 29.11.2026 (Live-Version c95f499). Entwickelt wird in einem privaten Repo.*
 
 ---
 
@@ -65,6 +67,7 @@ passt.
 | App | PWA mit Manifest, Service Worker und Offline-Seite |
 | Daten | Python-Skripte für Import und Statistik der OpenStreetMap-Daten |
 | E-Mail | Resend (SMTP) für Bestätigungs- und Passwort-Mails |
+| Qualität | ESLint, Tests mit Vitest (`tests/`), GitHub Actions prüft Linting, Tests und Build bei jedem Push |
 
 ## Architektur
 
@@ -168,6 +171,7 @@ docs/testen/             Browser-Tests mit nachgebautem Supabase
 2. **Umgebungsvariablen:** `.env.local.example` nach `.env.local` kopieren
    und die Supabase-Werte eintragen.
 3. **Starten:** `npm install` und `npm run dev` → http://localhost:3000
+   Prüfen: `npm run lint` und `npm test`.
 4. **Kneipendaten (optional):** Import-Dateien (im Schaufenster nicht enthalten, Erzeugung siehe
    `supabase/daten/README.md`) im
    Supabase Table Editor in die Tabelle `osm_kneipen` importieren; Ablauf in

@@ -144,8 +144,9 @@ function OsmBarsLayer({
   const hinweisTimerRef = useRef<ReturnType<typeof setTimeout>>();
 
   useEffect(() => {
+    const langsamTimer = langsamTimerRef.current;
     return () => {
-      Object.values(langsamTimerRef.current).forEach(clearTimeout);
+      Object.values(langsamTimer).forEach(clearTimeout);
       clearTimeout(hinweisTimerRef.current);
     };
   }, []);

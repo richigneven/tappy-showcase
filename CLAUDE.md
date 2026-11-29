@@ -22,6 +22,9 @@ Deutsch und testet meist am Handy.
 - **Vor jedem Push** selbst `next build` laufen lassen (nicht nur `tsc`) und
   Änderungen im Browser prüfen: nachgebautes Supabase + Playwright, siehe
   `docs/testen/README.md`.
+- **Linting und Tests:** `npm run lint` und `npm test` (Vitest, reine Logik
+  aus `lib/`); neue Logik gleich mit einem kleinen Test absichern. GitHub
+  Actions prüft bei jedem Push Linting, Tests und Build.
 - **Datenbank-Änderungen** liegen als `supabase/migration_*.sql` vor und
   werden nicht automatisch ausgeführt. Richard bekommt sie als SQL-Block zum
   Einfügen im Supabase SQL Editor (nicht nur den Dateinamen).
