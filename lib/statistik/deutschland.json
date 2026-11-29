@@ -1,0 +1,484 @@
+{
+ "stand": "2026-11-01",
+ "gesamt": 30548,
+ "typen": {
+  "pub": 16018,
+  "bar": 8563,
+  "biergarten": 4082,
+  "club": 1885
+ },
+ "laender": [
+  {
+   "name": "Baden-Württemberg",
+   "anzahl": 4725,
+   "einwohnerMio": 11.28,
+   "proHunderttausend": 41.9,
+   "typen": {
+    "pub": 2359,
+    "bar": 1474,
+    "biergarten": 644,
+    "club": 248
+   }
+  },
+  {
+   "name": "Bayern",
+   "anzahl": 5250,
+   "einwohnerMio": 13.37,
+   "proHunderttausend": 39.3,
+   "typen": {
+    "pub": 2172,
+    "bar": 1430,
+    "biergarten": 1329,
+    "club": 319
+   }
+  },
+  {
+   "name": "Berlin",
+   "anzahl": 2134,
+   "einwohnerMio": 3.76,
+   "proHunderttausend": 56.8,
+   "typen": {
+    "pub": 896,
+    "bar": 987,
+    "biergarten": 110,
+    "club": 141
+   }
+  },
+  {
+   "name": "Brandenburg",
+   "anzahl": 509,
+   "einwohnerMio": 2.57,
+   "proHunderttausend": 19.8,
+   "typen": {
+    "pub": 267,
+    "bar": 103,
+    "biergarten": 98,
+    "club": 41
+   }
+  },
+  {
+   "name": "Bremen",
+   "anzahl": 386,
+   "einwohnerMio": 0.68,
+   "proHunderttausend": 56.8,
+   "typen": {
+    "pub": 256,
+    "bar": 91,
+    "biergarten": 17,
+    "club": 22
+   }
+  },
+  {
+   "name": "Hamburg",
+   "anzahl": 872,
+   "einwohnerMio": 1.89,
+   "proHunderttausend": 46.1,
+   "typen": {
+    "pub": 385,
+    "bar": 405,
+    "biergarten": 12,
+    "club": 70
+   }
+  },
+  {
+   "name": "Hessen",
+   "anzahl": 2596,
+   "einwohnerMio": 6.39,
+   "proHunderttausend": 40.6,
+   "typen": {
+    "pub": 1338,
+    "bar": 821,
+    "biergarten": 320,
+    "club": 117
+   }
+  },
+  {
+   "name": "Mecklenburg-Vorpommern",
+   "anzahl": 486,
+   "einwohnerMio": 1.63,
+   "proHunderttausend": 29.8,
+   "typen": {
+    "pub": 208,
+    "bar": 170,
+    "biergarten": 55,
+    "club": 53
+   }
+  },
+  {
+   "name": "Niedersachsen",
+   "anzahl": 2366,
+   "einwohnerMio": 8.14,
+   "proHunderttausend": 29.1,
+   "typen": {
+    "pub": 1391,
+    "bar": 595,
+    "biergarten": 217,
+    "club": 163
+   }
+  },
+  {
+   "name": "Nordrhein-Westfalen",
+   "anzahl": 5168,
+   "einwohnerMio": 18.14,
+   "proHunderttausend": 28.5,
+   "typen": {
+    "pub": 3296,
+    "bar": 1016,
+    "biergarten": 531,
+    "club": 325
+   }
+  },
+  {
+   "name": "Rheinland-Pfalz",
+   "anzahl": 1889,
+   "einwohnerMio": 4.16,
+   "proHunderttausend": 45.4,
+   "typen": {
+    "pub": 1169,
+    "bar": 440,
+    "biergarten": 210,
+    "club": 70
+   }
+  },
+  {
+   "name": "Saarland",
+   "anzahl": 796,
+   "einwohnerMio": 0.99,
+   "proHunderttausend": 80.4,
+   "typen": {
+    "pub": 581,
+    "bar": 139,
+    "biergarten": 52,
+    "club": 24
+   }
+  },
+  {
+   "name": "Sachsen",
+   "anzahl": 1315,
+   "einwohnerMio": 4.09,
+   "proHunderttausend": 32.2,
+   "typen": {
+    "pub": 578,
+    "bar": 357,
+    "biergarten": 244,
+    "club": 136
+   }
+  },
+  {
+   "name": "Sachsen-Anhalt",
+   "anzahl": 541,
+   "einwohnerMio": 2.17,
+   "proHunderttausend": 24.9,
+   "typen": {
+    "pub": 256,
+    "bar": 156,
+    "biergarten": 83,
+    "club": 46
+   }
+  },
+  {
+   "name": "Schleswig-Holstein",
+   "anzahl": 807,
+   "einwohnerMio": 2.95,
+   "proHunderttausend": 27.4,
+   "typen": {
+    "pub": 461,
+    "bar": 236,
+    "biergarten": 58,
+    "club": 52
+   }
+  },
+  {
+   "name": "Thüringen",
+   "anzahl": 708,
+   "einwohnerMio": 2.11,
+   "proHunderttausend": 33.6,
+   "typen": {
+    "pub": 405,
+    "bar": 143,
+    "biergarten": 102,
+    "club": 58
+   }
+  }
+ ],
+ "staedte": [
+  {
+   "name": "Berlin",
+   "anzahl": 2086,
+   "lat": 52.51205,
+   "lng": 13.46132
+  },
+  {
+   "name": "Hamburg",
+   "anzahl": 855,
+   "lat": 53.55066,
+   "lng": 9.96105
+  },
+  {
+   "name": "München",
+   "anzahl": 680,
+   "lat": 48.13258,
+   "lng": 11.5729
+  },
+  {
+   "name": "Köln",
+   "anzahl": 581,
+   "lat": 50.93781,
+   "lng": 6.93896
+  },
+  {
+   "name": "Frankfurt am Main",
+   "anzahl": 426,
+   "lat": 50.10962,
+   "lng": 8.68658
+  },
+  {
+   "name": "Stuttgart",
+   "anzahl": 402,
+   "lat": 48.77441,
+   "lng": 9.17725
+  },
+  {
+   "name": "Düsseldorf",
+   "anzahl": 337,
+   "lat": 51.2258,
+   "lng": 6.77831
+  },
+  {
+   "name": "Leipzig",
+   "anzahl": 315,
+   "lat": 51.34079,
+   "lng": 12.37352
+  },
+  {
+   "name": "Bremen",
+   "anzahl": 288,
+   "lat": 53.0731,
+   "lng": 8.82617
+  },
+  {
+   "name": "Nürnberg",
+   "anzahl": 284,
+   "lat": 49.4519,
+   "lng": 11.07727
+  },
+  {
+   "name": "Mannheim",
+   "anzahl": 263,
+   "lat": 49.49229,
+   "lng": 8.46359
+  },
+  {
+   "name": "Hannover",
+   "anzahl": 257,
+   "lat": 52.37435,
+   "lng": 9.73808
+  },
+  {
+   "name": "Dresden",
+   "anzahl": 229,
+   "lat": 51.06667,
+   "lng": 13.75302
+  },
+  {
+   "name": "Dortmund",
+   "anzahl": 179,
+   "lat": 51.5124,
+   "lng": 7.46487
+  },
+  {
+   "name": "Essen",
+   "anzahl": 173,
+   "lat": 51.45745,
+   "lng": 7.01313
+  }
+ ],
+ "anteilMitOrt": 0.823,
+ "kneipenmeilen": [
+  {
+   "strasse": "Auf den Kellern",
+   "ort": "Forchheim",
+   "anzahl": 23,
+   "lat": 49.72872,
+   "lng": 11.07536
+  },
+  {
+   "strasse": "Bolkerstraße",
+   "ort": "Düsseldorf",
+   "anzahl": 18,
+   "lat": 51.22617,
+   "lng": 6.77408
+  },
+  {
+   "strasse": "Weserstraße",
+   "ort": "Berlin",
+   "anzahl": 16,
+   "lat": 52.48679,
+   "lng": 13.43298
+  },
+  {
+   "strasse": "Görlitzer Straße",
+   "ort": "Dresden",
+   "anzahl": 14,
+   "lat": 51.06777,
+   "lng": 13.75472
+  },
+  {
+   "strasse": "Müllerstraße",
+   "ort": "Berlin",
+   "anzahl": 14,
+   "lat": 52.55577,
+   "lng": 13.3426
+  },
+  {
+   "strasse": "Alaunstraße",
+   "ort": "Dresden",
+   "anzahl": 13,
+   "lat": 51.06774,
+   "lng": 13.7526
+  },
+  {
+   "strasse": "Kurze Straße",
+   "ort": "Düsseldorf",
+   "anzahl": 13,
+   "lat": 51.22687,
+   "lng": 6.77305
+  },
+  {
+   "strasse": "Louisenstraße",
+   "ort": "Dresden",
+   "anzahl": 12,
+   "lat": 51.0663,
+   "lng": 13.75434
+  },
+  {
+   "strasse": "Gerhardstraße",
+   "ort": "Hamburg",
+   "anzahl": 11,
+   "lat": 53.54799,
+   "lng": 9.96108
+  },
+  {
+   "strasse": "Hauptstraße",
+   "ort": "Berlin",
+   "anzahl": 11,
+   "lat": 52.48585,
+   "lng": 13.35422
+  }
+ ],
+ "hotspots": [
+  {
+   "ort": "Hamburg",
+   "strasse": "Große Freiheit",
+   "anzahl": 224,
+   "lat": 53.5507,
+   "lng": 9.9611
+  },
+  {
+   "ort": "Stuttgart",
+   "strasse": "Geißstraße",
+   "anzahl": 99,
+   "lat": 48.7744,
+   "lng": 9.1772
+  },
+  {
+   "ort": "Köln",
+   "strasse": "Hohenzollernring",
+   "anzahl": 96,
+   "lat": 50.9378,
+   "lng": 6.939
+  },
+  {
+   "ort": "Düsseldorf",
+   "strasse": "Bolkerstraße",
+   "anzahl": 94,
+   "lat": 51.2258,
+   "lng": 6.7783
+  },
+  {
+   "ort": "München",
+   "strasse": "Fraunhoferstraße",
+   "anzahl": 82,
+   "lat": 48.1326,
+   "lng": 11.5729
+  }
+ ],
+ "namen": {
+  "haeufigste": [
+   {
+    "name": "Zur Linde",
+    "anzahl": 36
+   },
+   {
+    "name": "Irish Pub",
+    "anzahl": 29
+   },
+   {
+    "name": "Die kleine Kneipe",
+    "anzahl": 29
+   },
+   {
+    "name": "Sportheim",
+    "anzahl": 29
+   },
+   {
+    "name": "Zur Post",
+    "anzahl": 27
+   },
+   {
+    "name": "Kleine Kneipe",
+    "anzahl": 27
+   },
+   {
+    "name": "Treffpunkt",
+    "anzahl": 26
+   },
+   {
+    "name": "Stadtschänke",
+    "anzahl": 24
+   },
+   {
+    "name": "Dorfschänke",
+    "anzahl": 22
+   },
+   {
+    "name": "Cheers",
+    "anzahl": 21
+   }
+  ],
+  "zumZur": 1644,
+  "irisch": 244,
+  "laengster": "Kontermann´s Gaststätte und Biergarten beim Homberger Turnverein 1878 e.V.",
+  "laengsterOrt": "Duisburg"
+ },
+ "extreme": {
+  "nord": {
+   "name": "Lister Ecke",
+   "ort": "List auf Sylt",
+   "lat": 55.0153525,
+   "lng": 8.4291352,
+   "osmId": "osm-way-207556362"
+  },
+  "sued": {
+   "name": "Schwarze Hütte",
+   "ort": "Oberstdorf",
+   "lat": 47.2921257,
+   "lng": 10.2213768,
+   "osmId": "osm-way-61299491"
+  },
+  "ost": {
+   "name": "Biergarten Kunstmühle",
+   "ort": "Görlitz",
+   "lat": 51.202062,
+   "lng": 15.0008621,
+   "osmId": "osm-way-61885290"
+  },
+  "west": {
+   "name": "Zur Bahn",
+   "ort": "Selfkant",
+   "lat": 50.9977062,
+   "lng": 5.9315608,
+   "osmId": "osm-1488506058"
+  }
+ }
+}

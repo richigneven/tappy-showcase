@@ -1,0 +1,196 @@
+{
+ "stand": "2026-11-04",
+ "gesamt": 361817,
+ "fakten": [
+  {
+   "id": "goldenerHahn",
+   "werte": {
+    "n": 1
+   },
+   "karte": {
+    "name": "Goldener Hahn"
+   }
+  },
+  {
+   "id": "grossbritannien",
+   "werte": {
+    "name1": "The Red Lion",
+    "n1": 281,
+    "name2": "The Crown",
+    "n2": 241,
+    "name3": "The Royal Oak",
+    "n3": 230
+   },
+   "karte": {
+    "name": "The Red Lion",
+    "land": "GB"
+   }
+  },
+  {
+   "id": "deutschland",
+   "werte": {
+    "name": "Zur Linde",
+    "n": 36
+   },
+   "karte": {
+    "name": "Zur Linde",
+    "land": "DE"
+   }
+  },
+  {
+   "id": "italienFrankreich",
+   "werte": {
+    "it1": "Bar Centrale",
+    "nIt1": 170,
+    "it2": "Bar Sport",
+    "nIt2": 146,
+    "fr": "Bar des Sports",
+    "nFr": 78
+   },
+   "karte": {
+    "name": "Bar Centrale",
+    "land": "IT"
+   }
+  },
+  {
+   "id": "australien",
+   "werte": {
+    "name1": "Royal Hotel",
+    "name2": "Commercial Hotel",
+    "name3": "Railway Hotel"
+   },
+   "karte": {
+    "name": "Royal Hotel",
+    "land": "AU"
+   }
+  },
+  {
+   "id": "japan",
+   "werte": {
+    "name": "鳥貴族",
+    "n": 312
+   },
+   "karte": {
+    "name": "鳥貴族",
+    "land": "JP"
+   }
+  },
+  {
+   "id": "weltenbummler",
+   "werte": {
+    "name1": "Cheers",
+    "n1": 34,
+    "name2": "Oasis",
+    "n2": 23,
+    "name3": "Havana",
+    "n3": 23
+   },
+   "karte": {
+    "name": "Cheers"
+   }
+  },
+  {
+   "id": "einfachBar",
+   "werte": {
+    "n": 482,
+    "noName": 45
+   },
+   "karte": null
+  },
+  {
+   "id": "einZeichen",
+   "werte": {
+    "n": 928,
+    "land": "US"
+   },
+   "karte": {
+    "name": "?",
+    "land": "US"
+   }
+  },
+  {
+   "id": "laengster",
+   "werte": {
+    "name": "Kontermann´s Gaststätte und Biergarten beim Homberger Turnverein 1878 e.V.",
+    "zeichen": 74
+   },
+   "karte": {
+    "name": "Kontermann´s Gaststätte und Biergarten beim Homberger Turnverein 1878 e.V.",
+    "land": "DE"
+   }
+  },
+  {
+   "id": "lustigeNamen",
+   "werte": {
+    "namen": "Bierhölle · Glorias Lusthölle · Himmel & Hölle · Letzte Runde · The Hangover Pub · Toilet Bar · Zum durstigen Kamel"
+   },
+   "karte": null
+  },
+  {
+   "id": "irish",
+   "werte": {
+    "n": 1206,
+    "laender": 71,
+    "land1": "DE",
+    "n1": 234,
+    "nIE": 9
+   },
+   "karte": null
+  },
+  {
+   "id": "pubAnteil",
+   "werte": {
+    "land1": "HU",
+    "p1": 84,
+    "land2": "IE",
+    "p2": 83,
+    "land3": "GB",
+    "p3": 82
+   },
+   "karte": null
+  },
+  {
+   "id": "clubAnteil",
+   "werte": {
+    "land": "HT",
+    "p": 33
+   },
+   "karte": null
+  },
+  {
+   "id": "biergartenWelt",
+   "werte": {
+    "n": 2026,
+    "laender": 75,
+    "land1": "CZ",
+    "n1": 262
+   },
+   "karte": null
+  },
+  {
+   "id": "rundUmDieUhr",
+   "werte": {
+    "n": 1209,
+    "land1": "BR"
+   },
+   "karte": null
+  },
+  {
+   "id": "fruehaufsteher",
+   "werte": {
+    "n": 577
+   },
+   "karte": null
+  },
+  {
+   "id": "nordSued",
+   "werte": {
+    "nord": "Pyramiden",
+    "nordLand": "NO",
+    "sued": "Club 1210",
+    "suedLand": "AR"
+   },
+   "karte": null
+  }
+ ]
+}

@@ -1,0 +1,279 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  color-scheme: dark;
+}
+
+/* Leaflet an die Tappy-Optik anpassen */
+.leaflet-container {
+  background: #14100d;
+  font-family: var(--font-body);
+  /* Langer Druck auf die Karte = "Hier eine Kneipe anlegen" - ohne das
+     zeigt iOS Safari sein eigenes Menü bzw. markiert Text */
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* Links in Kartenfenstern in Messing statt Leaflet-Blau (Leaflets eigene
+   Regel ".leaflet-container a" war stärker als die Tailwind-Klassen) */
+.leaflet-container .leaflet-popup-content a {
+  color: theme("colors.brass.500");
+}
+/* Texte in Fenstern bleiben markierbar (Adresse kopieren) */
+.leaflet-popup-content {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #2a211b;
+  color: #ede6d6;
+  border-radius: 10px;
+}
+
+.leaflet-popup-tip {
+  background: #2a211b;
+}
+
+/* Signatur-Element: Kneipen-Marker als Glas.
+   Volles Glas = bei Tappy eingetragen, leeres Glas = nur aus OpenStreetMap. */
+.tappy-glass-marker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+}
+
+.tappy-glass-marker-leer {
+  opacity: 0.85;
+}
+
+/* Von einem aktiven Filter ausgeschlossene Kneipen: ausgegraut statt
+   komplett verschwinden - Orientierung bleibt erhalten (wo war nochmal
+   die Kneipe, die gerade nicht passt), Fokus liegt trotzdem auf den
+   passenden Treffern. */
+.tappy-glass-marker-gefiltert {
+  opacity: 0.35;
+  filter: grayscale(85%) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+}
+
+/* Beide Ebenen explizit positionieren statt uns auf implizite
+   Stacking-Reihenfolge (positioniert vs. statisch) zu verlassen - manche
+   Browser (u. a. iOS Safari) sortieren das innerhalb des vom drop-shadow-
+   Filter erzeugten Stacking-Context sonst nicht zuverlässig. */
+.tappy-glass-marker svg {
+  position: relative;
+  z-index: 1;
+}
+
+/* Bierdeckel unter dem angetippten Glas: runder Pappdeckel mit
+   Messing-Rand, leicht flachgedrückt, damit er wie auf dem Tisch liegend
+   wirkt. Liegt hinter dem Glas (z-index 0, das Glas hat 1). */
+.tappy-bierdeckel {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  bottom: -6px;
+  /* wächst mit dem Glas mit (leer 22px, voll 30px) */
+  width: 135%;
+  aspect-ratio: 2.3;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #ede6d6;
+  border: 2px solid #c89b3c;
+  box-shadow: inset 0 0 0 2px #ede6d6, inset 0 0 0 3px #c89b3c;
+}
+
+/* Hervorgehobene Kneipen (Namenssuche von der Statistikseite):
+   leuchtender Messing-Ring hinter dem Glas */
+.tappy-glass-hervorgehoben::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: -6px;
+  border-radius: 50%;
+  background: rgba(200, 155, 60, 0.35);
+  border: 2px solid #c89b3c;
+}
+
+.tappy-glass-rating {
+  position: absolute;
+  z-index: 2;
+  right: -7px;
+  bottom: 0;
+  min-width: 15px;
+  padding: 0 3px;
+  border-radius: 999px;
+  background: #c89b3c;
+  color: #14100d;
+  border: 1px solid #14100d;
+  font-weight: 700;
+  font-size: 10px;
+  line-height: 15px;
+  text-align: center;
+}
+
+/* Öffnungszeiten für heute unbekannt: kleine Uhr mit Fragezeichen oben
+   links am Glas (unten rechts sitzt schon die Bewertung). */
+.tappy-glass-uhr {
+  position: absolute;
+  z-index: 2;
+  left: -7px;
+  top: -3px;
+  display: flex;
+  padding: 1px;
+  border-radius: 999px;
+  background: #14100d;
+  color: #ede6d6;
+}
+
+:focus-visible {
+  outline: 2px solid #d9b166;
+  outline-offset: 2px;
+}
+
+/* Lade-Animation: Bier läuft aus dem Tappy-"T" in ein Glas, das sich füllt.
+   scaleY(0)->scaleY(1) statt height, damit die Füllung vom Glasboden aus
+   wächst statt von oben - transform-box: fill-box verankert den
+   Skalierungspunkt an der Bounding-Box des Rects, nicht am SVG-Ursprung. */
+.tappy-lade-strahl {
+  animation: tappy-lade-strahl 2.6s ease-in-out infinite;
+}
+
+.tappy-lade-fuellstand {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: tappy-lade-fuellstand 2.6s ease-in-out infinite;
+}
+
+@keyframes tappy-lade-strahl {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 1;
+  }
+  84% {
+    opacity: 0;
+  }
+}
+
+@keyframes tappy-lade-fuellstand {
+  0% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  80% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  92% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+
+/* Startbildschirm der installierten App (components/StartBildschirm.tsx) */
+.startbild {
+  display: none;
+}
+@media (display-mode: standalone) {
+  .startbild {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0 1.5rem;
+    text-align: center;
+    background: #14100d;
+    animation: startbild-weg 1.9s ease-in forwards;
+  }
+}
+html.startbild-gesehen .startbild {
+  display: none;
+}
+.startbild-name {
+  font-size: 4rem;
+  line-height: 1;
+}
+.startbild-motto {
+  font-size: 1.15rem;
+  font-style: italic;
+  opacity: 0;
+  animation: startbild-motto 0.6s ease-out 0.35s forwards;
+}
+@keyframes startbild-weg {
+  0%,
+  75% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes startbild-motto {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .startbild-motto {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* Knopf "Zu mir" (components/EigenerStandort.tsx) - oben rechts unter der
+   Filterleiste und dem Knopf "Kneipen hier laden" */
+.leaflet-top.leaflet-right {
+  margin-top: 120px;
+}
+.tappy-zu-mir {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #2a211b;
+  color: #ede6d6;
+  cursor: pointer;
+}
+.tappy-zu-mir:hover {
+  color: theme("colors.brass.500");
+}
+.tappy-standort-punkt {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #2b7fff;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+}
