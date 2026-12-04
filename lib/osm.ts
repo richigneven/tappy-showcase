@@ -56,7 +56,7 @@ const SERVER_TIMEOUT_MS = 6_000;
 const GNADENFRIST_LEER_MS = 3_000;
 
 // Overpass weist Anfragen ohne erkennbaren Absender ab (HTTP 406/429).
-const USER_AGENT = "Tappy/1.0 (+https://tappy-eta.vercel.app)";
+const USER_AGENT = "Tappy/1.0 (+https://tappy-bar.com)";
 
 // Läuft der Code im Browser (Ausweichweg, siehe OsmBarsLayer)?
 const IM_BROWSER = typeof window !== "undefined";

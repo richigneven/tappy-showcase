@@ -4,15 +4,28 @@ import { useEffect, useState } from "react";
 import KneipeForm from "@/components/KneipeForm";
 import { useTranslation } from "@/lib/i18n/LocaleProvider";
 import type { Kneipe, Kneipentyp, Oeffnungszeiten } from "@/lib/types";
+import { entwurfLaden, type KneipeEntwurf } from "@/lib/kneipeEntwurf";
 
 export default function NeueKneipePage() {
   const { dict } = useTranslation();
   const [bereit, setBereit] = useState(false);
   const [ausOsm, setAusOsm] = useState(false);
   const [initialData, setInitialData] = useState<Partial<Kneipe> | undefined>();
+  const [initialBewertung, setInitialBewertung] = useState<KneipeEntwurf["bewertung"]>();
+  const [ausEntwurf, setAusEntwurf] = useState(false);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
+
+    // Zurück nach Anmeldung/Registrierung: gemerkten Entwurf einsetzen
+    const entwurf = params.get("entwurf") === "1" ? entwurfLaden() : null;
+    if (entwurf) {
+      setInitialData(entwurf.kneipe);
+      setInitialBewertung(entwurf.bewertung);
+      setAusEntwurf(true);
+      setBereit(true);
+      return;
+    }
     const osmName = params.get("osmName");
     const osmLat = params.get("osmLat");
     const osmLng = params.get("osmLng");
@@ -61,7 +74,12 @@ export default function NeueKneipePage() {
         {dict.kneipeNeu.beschreibungstext}
         {ausOsm && ` ${dict.kneipeNeu.osmHinweis}`}
       </p>
-      <KneipeForm modus="neu" initialData={initialData} />
+      {ausEntwurf && (
+        <p className="text-sm rounded-lg border border-brass-500 bg-bar-800 px-4 py-3 mb-6">
+          {dict.kneipeNeu.entwurfZurueck}
+        </p>
+      )}
+      <KneipeForm modus="neu" initialData={initialData} initialBewertung={initialBewertung} />
     </div>
   );
 }

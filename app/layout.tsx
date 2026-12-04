@@ -8,6 +8,7 @@ import { getServerDictionary, getServerLocale } from "@/lib/i18n/server";
 import ServiceWorkerAnmelden from "@/components/ServiceWorkerAnmelden";
 import StartBildschirm from "@/components/StartBildschirm";
 import { SEITEN_URL } from "@/lib/seo";
+import { Analytics } from "@vercel/analytics/next";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -81,6 +82,8 @@ export default function RootLayout({
           <main className="flex-1">{children}</main>
           <Footer />
           <ServiceWorkerAnmelden />
+          {/* Besucherzählung von Vercel: ohne Cookies, nur Summen */}
+          <Analytics />
         </LocaleProvider>
       </body>
     </html>

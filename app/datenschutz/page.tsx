@@ -14,7 +14,6 @@ export default function DatenschutzPage() {
         {dict.datenschutz.titel}
       </h1>
 
-
       {dict.datenschutz.einleitungText.map((absatz, i) => (
         <p key={i} className="mb-6 opacity-90">
           {absatz}
@@ -100,6 +99,60 @@ export default function DatenschutzPage() {
         {dict.datenschutz.feedbackTitel}
       </h2>
       {dict.datenschutz.feedbackText.map((absatz, i) => (
+        <p key={i} className="mb-6 opacity-90">
+          {absatz}
+        </p>
+      ))}
+
+      <h2 className="font-display font-bold text-xl mb-2">
+        {dict.datenschutz.hostingTitel}
+      </h2>
+      {dict.datenschutz.hostingText.map((absatz, i) => (
+        <p key={i} className="mb-6 opacity-90">
+          {absatz}
+        </p>
+      ))}
+
+      <h2 className="font-display font-bold text-xl mb-2">
+        {dict.datenschutz.drittlandTitel}
+      </h2>
+      {dict.datenschutz.drittlandText.map((absatz, i) => (
+        <p key={i} className="mb-6 opacity-90">
+          {absatz}
+        </p>
+      ))}
+
+      <h2 className="font-display font-bold text-xl mb-2">
+        {dict.datenschutz.speicherTitel}
+      </h2>
+      {dict.datenschutz.speicherText.map((absatz, i) => (
+        <p key={i} className="mb-6 opacity-90">
+          {absatz}
+        </p>
+      ))}
+
+      <h2 className="font-display font-bold text-xl mb-2">
+        {dict.datenschutz.meldenTitel}
+      </h2>
+      {dict.datenschutz.meldenText.map((absatz, i) => (
+        <p key={i} className="mb-6 opacity-90">
+          {absatz}
+        </p>
+      ))}
+
+      <h2 className="font-display font-bold text-xl mb-2">
+        {dict.datenschutz.pushTitel}
+      </h2>
+      {dict.datenschutz.pushText.map((absatz, i) => (
+        <p key={i} className="mb-6 opacity-90">
+          {absatz}
+        </p>
+      ))}
+
+      <h2 className="font-display font-bold text-xl mb-2">
+        {dict.datenschutz.speicherdauerTitel}
+      </h2>
+      {dict.datenschutz.speicherdauerText.map((absatz, i) => (
         <p key={i} className="mb-6 opacity-90">
           {absatz}
         </p>

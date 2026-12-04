@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { useTranslation } from "@/lib/i18n/LocaleProvider";
+import { sicheresZiel } from "@/lib/kneipeEntwurf";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -14,9 +15,12 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  // Wohin nach dem Login (z. B. zurück zum Kneipen-Entwurf)
+  const [weiter, setWeiter] = useState<string | null>(null);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
+    setWeiter(sicheresZiel(params.get("weiter")));
     if (params.get("fehler") === "bestaetigung") {
       setError(dict.login.fehlerBestaetigung);
     }
@@ -43,7 +47,7 @@ export default function LoginPage() {
       return;
     }
 
-    router.push("/");
+    router.push(weiter ?? "/");
     router.refresh();
   }
 
@@ -94,7 +98,10 @@ export default function LoginPage() {
 
       <p className="text-sm mt-6 opacity-80">
         {dict.login.keinKonto}{" "}
-        <Link href="/register" className="text-brass-500 underline">
+        <Link
+          href={weiter ? `/register?weiter=${encodeURIComponent(weiter)}` : "/register"}
+          className="text-brass-500 underline"
+        >
           {dict.login.jetztRegistrieren}
         </Link>
       </p>

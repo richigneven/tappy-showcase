@@ -53,9 +53,14 @@ http.createServer((req, res) => {
     const u = decodeURIComponent(req.url);
     const send = (x) => { res.writeHead(200, h); res.end(JSON.stringify(x)); };
     if (req.method !== "GET" && req.method !== "HEAD") console.log(req.method, u.split("?")[0], body);
+    // Zählabfragen (select … count, head: true) – Zahl über MOCK_ANZAHL einstellbar
+    if (req.method === "HEAD") { res.writeHead(200, { ...h, "content-range": `*/${process.env.MOCK_ANZAHL ?? 0}` }); return res.end(); }
     if (u.startsWith("/auth/v1/user")) return send({ id: "u1", email: "test@tappy.de", aud: "authenticated", role: "authenticated", app_metadata: {}, user_metadata: {} });
     if (u.startsWith("/rest/v1/profiles") || u.startsWith("/rest/v1/rpc/eigenes_profil")) return send({ id: "u1", display_name: "Test", profil_oeffentlich: true, geschmack_getraenk: 1, geschmack_budget: 1, geschmack_stimmung: 2, geschmack_beschaeftigung: 4, geschmack_szene: 2, geschmack_muss: ["rauchfrei"], stammkneipe_id: "k1" });
     if (u.startsWith("/rest/v1/vorschlag_feedback")) return send(feedback);
+    // Benachrichtigungen (Schritt 1): Einstellungen eingeschaltet, Gegend gesetzt
+    if (u.startsWith("/rest/v1/benachrichtigung_einstellungen") && req.method === "GET") return send({ hauptschalter: true, nach_besuch: true, neue_kneipen: false, neue_kneipen_ebene: "stadt", gebiet_stadt: null, gebiet_bundesland: null, gebiet_land: null, eigene_eintraege: true, feierabend: false, neues_bei_tappy: false });
+    if (u.startsWith("/rest/v1/push_abos") && req.method === "GET") return send([]);
     // Check-ins: Gesamtzahl, Einchecken mit 12-Stunden-Sperre, Stimmung
     // Konto löschen (migration_konto_loeschen.sql): Profilbild auflisten/entfernen, RPC, Abmelden
     if (u.startsWith("/storage/v1/object/list/avatars")) return send([{ name: "avatar.png", id: "a1" }]);

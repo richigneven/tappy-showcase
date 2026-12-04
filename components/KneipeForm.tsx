@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -24,6 +25,12 @@ import type {
   Oeffnungszeiten,
 } from "@/lib/types";
 import { alleKneipentypen } from "@/lib/kneipentypen";
+import {
+  ENTWURF_WEITER,
+  entwurfLoeschen,
+  entwurfSpeichern,
+  type KneipeEntwurf,
+} from "@/lib/kneipeEntwurf";
 
 const PREISKLASSEN: Preisklasse[] = ["$", "$$", "$$$"];
 const WAEHRUNGEN: Waehrung[] = ["EUR", "USD", "GBP", "CHF"];
@@ -164,10 +171,13 @@ export default function KneipeForm({
   modus,
   kneipeId,
   initialData,
+  initialBewertung,
 }: {
   modus: "neu" | "bearbeiten";
   kneipeId?: string;
   initialData?: Partial<Kneipe>;
+  // Aus einem Entwurf (siehe lib/kneipeEntwurf.ts)
+  initialBewertung?: KneipeEntwurf["bewertung"];
 }) {
   const router = useRouter();
   const supabase = createClient();
@@ -263,14 +273,18 @@ export default function KneipeForm({
 
   // Nur beim Neuanlegen: direkt mitbewerten, ohne den Umweg über die
   // Detailseite. Komplett optional - 0 bedeutet "keine Bewertung abgegeben".
-  const [bewertungRating, setBewertungRating] = useState(0);
-  const [bewertungKommentar, setBewertungKommentar] = useState("");
+  const [bewertungRating, setBewertungRating] = useState(initialBewertung?.rating ?? 0);
+  const [bewertungKommentar, setBewertungKommentar] = useState(
+    initialBewertung?.kommentar ?? ""
+  );
   const [bewertungPositiveAspekte, setBewertungPositiveAspekte] = useState<
     string[]
-  >([]);
+  >(initialBewertung?.positiv ?? []);
   const [bewertungNegativeAspekte, setBewertungNegativeAspekte] = useState<
     string[]
-  >([]);
+  >(initialBewertung?.negativ ?? []);
+  // Ohne Anmeldung abgeschickt: Entwurf gemerkt, Anmelde-Knöpfe zeigen
+  const [entwurfGemerkt, setEntwurfGemerkt] = useState(false);
 
   // Nur beim Neuanlegen: Fotos werden erst nach erfolgreichem Speichern der
   // Kneipe hochgeladen (Storage-Pfad + kneipen_fotos-Zeile brauchen die
@@ -314,16 +328,6 @@ export default function KneipeForm({
 
     setLoading(true);
 
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-
-    if (!user) {
-      setError(dict.ratingForm.fehlerNichtAngemeldet);
-      setLoading(false);
-      return;
-    }
-
     const payload = {
       name,
       adresse,
@@ -353,6 +357,30 @@ export default function KneipeForm({
       webseite,
       instagram,
     };
+
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    if (!user) {
+      setLoading(false);
+      if (modus === "neu") {
+        // Nicht verwerfen: merken und nach der Anmeldung zurückholen
+        entwurfSpeichern({
+          kneipe: { ...payload, osm_id: initialData?.osm_id ?? null },
+          bewertung: {
+            rating: bewertungRating,
+            kommentar: bewertungKommentar,
+            positiv: bewertungPositiveAspekte,
+            negativ: bewertungNegativeAspekte,
+          },
+        });
+        setEntwurfGemerkt(true);
+      } else {
+        setError(dict.ratingForm.fehlerNichtAngemeldet);
+      }
+      return;
+    }
 
     const { data: gespeichert, error } =
       modus === "neu"
@@ -416,6 +444,7 @@ export default function KneipeForm({
       }
     }
 
+    if (modus === "neu") entwurfLoeschen();
     setLoading(false);
     router.push(
       modus === "neu"
@@ -820,6 +849,7 @@ export default function KneipeForm({
             </div>
           )}
 
+          <p className="text-xs opacity-60 mb-2">{dict.kneipeDetailExtra.fotoHinweis}</p>
           <label className="inline-block text-xs">
             <span className="bg-bar-800 border border-bar-700 rounded-full px-3 py-1.5 cursor-pointer hover:border-brass-500 transition-colors inline-block">
               {dict.kneipeDetailExtra.fotosHinzufuegen}
@@ -905,6 +935,30 @@ export default function KneipeForm({
       )}
 
       {error && <p className="text-warn text-sm">{error}</p>}
+
+      {entwurfGemerkt && (
+        <div className="rounded-lg border border-brass-500 bg-bar-800 px-4 py-3 text-sm">
+          <p className="font-semibold text-brass-400 mb-1">{dict.kneipeForm.entwurfTitel}</p>
+          <p className="opacity-90 mb-3">
+            {dict.kneipeForm.entwurfText}
+            {fotos.length > 0 && ` ${dict.kneipeForm.entwurfFotos}`}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href={`/login?weiter=${encodeURIComponent(ENTWURF_WEITER)}`}
+              className="rounded-full bg-brass-500 text-bar-950 font-semibold px-4 py-2"
+            >
+              {dict.kneipeForm.entwurfAnmelden}
+            </Link>
+            <Link
+              href={`/register?weiter=${encodeURIComponent(ENTWURF_WEITER)}`}
+              className="rounded-full border border-bar-700 px-4 py-2"
+            >
+              {dict.kneipeForm.entwurfRegistrieren}
+            </Link>
+          </div>
+        </div>
+      )}
 
       <button
         type="submit"

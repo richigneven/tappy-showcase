@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { useTranslation } from "@/lib/i18n/LocaleProvider";
+import { sicheresZiel } from "@/lib/kneipeEntwurf";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -17,6 +18,13 @@ export default function RegisterPage() {
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
   const [loading, setLoading] = useState(false);
+  // Wohin nach der Registrierung (z. B. zurück zum Kneipen-Entwurf);
+  // ohne Angabe zum Geschmacksprofil
+  const [weiter, setWeiter] = useState<string | null>(null);
+
+  useEffect(() => {
+    setWeiter(sicheresZiel(new URLSearchParams(window.location.search).get("weiter")));
+  }, []);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -29,7 +37,9 @@ export default function RegisterPage() {
       options: {
         data: { display_name: displayName, ab18 },
         // Nach der Bestätigung direkt zum Geschmacksprofil
-        emailRedirectTo: `${window.location.origin}/auth/callback?next=/geschmack`,
+        emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(
+          weiter ?? "/geschmack"
+        )}`,
       },
     });
 
@@ -45,7 +55,7 @@ export default function RegisterPage() {
     // zu zeigen. Ist sie aktiviert, bleibt data.session leer wie bisher.
     if (data.session) {
       // Als Nächstes: Geschmacksprofil einrichten (überspringbar)
-      router.push("/geschmack");
+      router.push(weiter ?? "/geschmack");
       router.refresh();
       return;
     }
@@ -126,7 +136,10 @@ export default function RegisterPage() {
 
       <p className="text-sm mt-6 opacity-80">
         {dict.register.schonRegistriert}{" "}
-        <Link href="/login" className="text-brass-500 underline">
+        <Link
+          href={weiter ? `/login?weiter=${encodeURIComponent(weiter)}` : "/login"}
+          className="text-brass-500 underline"
+        >
           {dict.login.titel}
         </Link>
       </p>

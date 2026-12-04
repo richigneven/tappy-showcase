@@ -8,7 +8,7 @@ export const SEITEN_URL =
   process.env.NEXT_PUBLIC_SITE_URL ??
   (process.env.VERCEL_ENV === "preview" && process.env.VERCEL_BRANCH_URL
     ? `https://${process.env.VERCEL_BRANCH_URL}`
-    : "https://tappy-eta.vercel.app");
+    : "https://tappy-bar.com");
 
 // "{name} in {ort}" + { name: "X", ort: "Y" } -> "X in Y"
 export function fuelle(text: string, werte: Record<string, string | number>): string {

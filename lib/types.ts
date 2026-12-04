@@ -140,6 +140,27 @@ export type Oeffnungszeiten = {
   sonntag?: Oeffnungstag;
 };
 
+// Benachrichtigungen (migration_benachrichtigungen.sql)
+export type BenachrichtigungThema =
+  | "nach_besuch"
+  | "neue_kneipen"
+  | "eigene_eintraege"
+  | "feierabend"
+  | "neues_bei_tappy";
+
+export type BenachrichtigungEinstellungen = {
+  hauptschalter: boolean;
+  nach_besuch: boolean;
+  neue_kneipen: boolean;
+  neue_kneipen_ebene: "stadt" | "bundesland" | "land";
+  gebiet_stadt: string | null;
+  gebiet_bundesland: string | null;
+  gebiet_land: string | null;
+  eigene_eintraege: boolean;
+  feierabend: boolean;
+  neues_bei_tappy: boolean;
+};
+
 export type Kneipe = {
   id: string;
   name: string;

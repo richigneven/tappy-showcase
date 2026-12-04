@@ -7,7 +7,7 @@ Tappy will dir helfen, den passenden Zapfhahn zu finden: die Eckkneipe um die
 Ecke, den Biergarten für den Sommerabend oder die Bar, die zu deinem Geschmack
 passt.
 
-🔗 **Live:** https://tappy-eta.vercel.app – am Handy als App installierbar (PWA)
+🔗 **Live:** https://tappy-bar.com – am Handy als App installierbar (PWA)
 
 > *English summary:* Tappy is a mobile-first web app (installable PWA) for
 > finding, adding and rating pubs and bars. It combines community ratings with
@@ -16,7 +16,7 @@ passt.
 > developed by one person directing an AI coding agent (Claude Code) – see
 > [“So ist Tappy entstanden”](#so-ist-tappy-entstanden--arbeiten-mit-ki).
 
-> 📸 *Schaufenster-Stand vom 29.11.2026 (Live-Version c95f499). Entwickelt wird in einem privaten Repo.*
+> 📸 *Schaufenster-Stand vom 04.12.2026 (Live-Version 164362a). Entwickelt wird in einem privaten Repo.*
 
 ---
 

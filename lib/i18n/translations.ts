@@ -25,6 +25,48 @@ export const translations = {
     start: {
       motto: "Finde den Goldenen Hahn um die Ecke.",
     },
+    benachrichtigungen: {
+      titel: "Benachrichtigungen",
+      einleitung: "Wir melden uns nur, wenn's sich lohnt – und du entscheidest, wofür.",
+      nichtMoeglich:
+        "Auf diesem Gerät gehen keine Benachrichtigungen. Auf dem iPhone klappt's nur in der installierten App: im Browser „Teilen“ → „Zum Home-Bildschirm“, dann Tappy von dort öffnen.",
+      hauptschalter: "Benachrichtigungen erlauben",
+      diesesGeraetAnmelden: "Auch auf diesem Gerät erhalten",
+      themen: {
+        nach_besuch: {
+          titel: "Nach dem Kneipenbesuch",
+          text: "Am Tag nach dem Check-in: „Na, wie war's gestern?“ – nur, wenn du noch nicht bewertet hast.",
+        },
+        neue_kneipen: {
+          titel: "Neue Kneipen",
+          text: "Einmal pro Woche, wenn in deiner Gegend neue Kneipen bei Tappy eingetragen wurden.",
+        },
+        eigene_eintraege: {
+          titel: "Deine Einträge",
+          text: "Wenn jemand eine von dir eingetragene Kneipe bewertet oder es Neuigkeiten zu deinen Meldungen gibt.",
+        },
+        feierabend: {
+          titel: "Feierabend-Tipp",
+          text: "Freitags gegen 17 Uhr ein Kneipen-Vorschlag, der zu dir passt.",
+        },
+        neues_bei_tappy: {
+          titel: "Neues bei Tappy",
+          text: "Wenn's größere Neuerungen gibt – höchstens alle zwei Wochen.",
+        },
+      },
+      ebenen: { stadt: "Meine Stadt", bundesland: "Mein Bundesland", land: "Mein Land" },
+      deineGegend: "Deine Gegend:",
+      keineGegend: "Noch keine Gegend gewählt.",
+      gegendUebernehmen: "Aus meinem Standort übernehmen",
+      wieStammkneipe: "Wie meine Stammkneipe:",
+      regeln: "Nie zwischen 23 und 10 Uhr, höchstens eine Benachrichtigung am Tag.",
+      probe: "Schick mir eine Probe",
+      probeUnterwegs: "Probe ist unterwegs – gleich sollte es klingeln. 🍺",
+      fehler: "Da hat was nicht geklappt. Versuch's später nochmal.",
+      erlaubnisAbgelehnt:
+        "Dein Gerät hat Benachrichtigungen blockiert. Du kannst sie in den Einstellungen des Browsers bzw. der App wieder erlauben.",
+      standortFehlt: "Dein Standort ist gerade nicht verfügbar.",
+    },
     tresengefluester: {
       titel: "Tresengeflüster",
       einleitung:
@@ -156,7 +198,7 @@ export const translations = {
       ],
       kontaktTitel: "Kontakt",
       kontaktText: "Fragen, Feedback oder einen Fehler gefunden? Schreib uns:",
-      kontaktEmail: "neetzowr [ät] outlook.com",
+      kontaktEmail: "cheers [ät] tappy-bar.com",
     },
     impressum: {
       titel: "Impressum",
@@ -168,7 +210,7 @@ export const translations = {
         "Deutschland",
       ],
       kontaktTitel: "Kontakt",
-      kontaktZeilen: ["E-Mail: neetzowr [ät] outlook.com"],
+      kontaktZeilen: ["E-Mail: cheers [ät] tappy-bar.com"],
       verantwortlichTitel:
         "Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV",
       verantwortlichZeilen: ["Richard Neetzow", "Warschauer Str. 58A, 10243 Berlin"],
@@ -186,7 +228,7 @@ export const translations = {
       verantwortlicherZeilen: [
         "Richard Neetzow",
         "Warschauer Str. 58A, 10243 Berlin",
-        "E-Mail: neetzowr [ät] outlook.com",
+        "E-Mail: cheers [ät] tappy-bar.com",
       ],
       kontoTitel: "Registrierung und Login",
       kontoText: [
@@ -212,6 +254,7 @@ export const translations = {
       fotosTitel: "Fotos",
       fotosText: [
         "Von dir hochgeladene Fotos werden im Supabase-Speicher abgelegt und sind über eine öffentliche Adresse abrufbar, solange die zugehörige Kneipe existiert.",
+        "Bitte lade nur Fotos hoch, an denen du die Rechte hast, und keine erkennbaren Personen ohne deren Einverständnis. Gemeldete Fotos können wir ausblenden oder löschen.",
       ],
       checkinsTitel: "Check-ins",
       checkinsText: [
@@ -222,6 +265,34 @@ export const translations = {
       feedbackText: [
         "Wenn du uns über das Feedback-Formular schreibst, speichern wir deine Nachricht, die gewählte Kategorie, die Seite, von der du gekommen bist, die eingestellte Sprache und die Kennung deines Browsers (User-Agent). Bist du angemeldet, wird dein Konto mit dem Feedback verknüpft. Eine E-Mail-Adresse ist freiwillig und dient nur Rückfragen.",
         "Die Daten werden in unserer Datenbank (Supabase) gespeichert. Zur Auswertung wird eine Kopie ohne E-Mail-Adresse in einem nicht öffentlichen Code-Repository bei GitHub abgelegt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Verbesserung von Tappy). Wir löschen Feedback, sobald es bearbeitet ist und nicht mehr benötigt wird.",
+      ],
+      hostingTitel: "Hosting und Server-Protokolle",
+      hostingText: [
+        "Tappy wird bei Vercel Inc. gehostet. Beim Aufruf der Seiten verarbeitet Vercel technisch notwendige Daten wie IP-Adresse, Zeitpunkt, aufgerufene Seite und Browser-Kennung (Server-Protokolle). Diese dienen dem sicheren Betrieb und der Fehlersuche und werden nach kurzer Zeit automatisch gelöscht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem stabilen und sicheren Angebot).",
+        "Datenbank, Anmeldung und Dateispeicher stellt Supabase Inc. bereit, den E-Mail-Versand Resend, Inc. Diese Dienstleister verarbeiten Daten nur in unserem Auftrag.",
+        "Um zu sehen, wie oft welche Seiten aufgerufen werden, nutzen wir Vercel Web Analytics. Das kommt ohne Cookies aus und speichert nichts in deinem Browser. Gezählt werden aufgerufene Seite, Herkunftsseite, Land, Gerätetyp, Browser und Betriebssystem. Um Besuche zu unterscheiden, bildet Vercel aus IP-Adresse und Browser-Kennung einen verschlüsselten Wert, der täglich wechselt; deine IP-Adresse wird dabei nicht gespeichert. Wir sehen nur zusammengefasste Zahlen, niemals einzelne Personen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse, Tappy zu verbessern).",
+      ],
+      drittlandTitel: "Übermittlung in die USA",
+      drittlandText: [
+        "Vercel, Supabase, Resend und GitHub sind Unternehmen mit Sitz in den USA. Eine Übermittlung personenbezogener Daten dorthin erfolgt auf Grundlage des EU-US Data Privacy Framework bzw. der Standardvertragsklauseln der EU-Kommission.",
+      ],
+      speicherTitel: "Was Tappy in deinem Browser speichert",
+      speicherText: [
+        "Tappy nutzt nur technisch notwendige Speicherungen und keine Werbe- oder Analyse-Cookies: ein Anmelde-Cookie (damit du eingeloggt bleibst), ein Cookie für die gewählte Sprache sowie im lokalen Speicher deines Browsers z. B., ob du die Einführung schon gesehen hast, welche Vorschläge zuletzt gezeigt wurden und – falls du eine Kneipe ohne Anmeldung angefangen hast – deinen Entwurf. Diese Angaben bleiben auf deinem Gerät. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG (unbedingt erforderlich für den von dir gewünschten Dienst).",
+      ],
+      meldenTitel: "Melden und Blockieren",
+      meldenText: [
+        "Wenn du eine Bewertung, ein Foto oder eine Kneipe meldest, speichern wir die Meldung mit Grund, gemeldetem Inhalt (als Kopie) und deinem Konto. Eine Kopie ohne E-Mail-Adresse wird zur Bearbeitung in einem nicht öffentlichen Code-Repository bei GitHub abgelegt. Gemeldete Inhalte können ausgeblendet oder gelöscht werden.",
+        "Wen du blockierst, speichern wir, damit du dessen Inhalte nicht mehr siehst. Diese Liste sieht nur du. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (Schutz der Nutzer und ein respektvolles Miteinander).",
+      ],
+      pushTitel: "Benachrichtigungen",
+      pushText: [
+        "Wenn du im Profil Benachrichtigungen erlaubst, speichern wir für jedes Gerät eine technische Adresse für Push-Nachrichten (vom Hersteller deines Browsers bzw. Handys vergeben) und deine Auswahl, worüber du informiert werden möchtest. Für „Neue Kneipen“ speichern wir zusätzlich die Gegend, die du selbst auswählst (Stadt, Bundesland, Land) – deinen Standort speichern wir nicht. Außerdem halten wir fest, welche Benachrichtigung wir dir wann geschickt haben, damit nichts doppelt kommt. Die Nachrichten werden über den Push-Dienst deines Browsers bzw. Handys zugestellt (z. B. Google, Apple, Mozilla).",
+        "Du kannst Benachrichtigungen jederzeit im Profil ganz oder je Thema abschalten; beim Abschalten löschen wir die Adresse des Geräts. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO).",
+      ],
+      speicherdauerTitel: "Wie lange wir Daten speichern",
+      speicherdauerText: [
+        "Kontodaten und deine Einträge speichern wir, solange dein Konto besteht. Löschst du dein Konto, werden deine persönlichen Daten gelöscht; Kneipen und Fotos bleiben ohne Namen erhalten, Bewertungen je nach deiner Wahl. Erledigte Meldungen und Feedback löschen wir, sobald sie nicht mehr benötigt werden.",
       ],
       rechteTitel: "Deine Rechte",
       rechteText: [
@@ -290,6 +361,8 @@ export const translations = {
       titel: "Kneipe eintragen",
       beschreibungstext:
         "Danke, dass du unser Kneipen-Netzwerk erweiterst. Andere Durstige werden es dir danken.",
+      entwurfZurueck:
+        "Dein Entwurf ist zurück – kurz prüfen, Fotos ggf. neu auswählen und speichern. Prost!",
       osmHinweis:
         "Einige Infos haben wir bereits aus OpenStreetMap für dich befüllt.",
       name: "Name",
@@ -440,6 +513,10 @@ export const translations = {
       kneipenBewertet: "Kneipen bewertet",
       laenderEingetragen: "Länder erstellt",
       laenderBewertet: "Länder besucht",
+      kneipenEingetragenLeer: "Noch nix eingetragen – Kneipe anlegen",
+      kneipenBewertetLeer: "Bewerte deine erste Kneipe",
+      checkins: "Runden gedreht",
+      checkinsLeer: "Ab an den Tresen – checke in deiner ersten Kneipe ein",
       stammkneipeTitel: "Deine Stammkneipe",
       stammkneipeHinweis:
         "Wo bist du am liebsten? Wir schlagen dir dann Kneipen vor, die ähnlich sind.",
@@ -973,6 +1050,11 @@ export const translations = {
       webseiteLabel: "Webseite",
       instagramLabel: "Instagram",
       fehlerStandort: "Bitte wähl einen Standort auf der Karte.",
+      entwurfTitel: "Fast geschafft – nur noch kurz anmelden!",
+      entwurfText: "Deine Angaben sind gemerkt. Melde dich an oder leg schnell ein Konto an, danach geht's genau hier weiter.",
+      entwurfFotos: "Fotos musst du danach nochmal auswählen.",
+      entwurfAnmelden: "Anmelden",
+      entwurfRegistrieren: "Konto anlegen",
       fehlerKneipentyp: "Bitte wähl mindestens einen Kneipentyp aus.",
       fehlerPreisklasse: "Bitte wähl eine Preisklasse aus.",
       bearbeitenTitel: "Kneipe bearbeiten",
@@ -989,6 +1071,7 @@ export const translations = {
       fotosLabel: "Fotos",
       fotoHochladen: "Foto hochladen",
       fotosHinzufuegen: "Fotos hinzufügen",
+      fotoHinweis: "Bitte nur eigene Fotos hochladen – und keine erkennbaren Personen ohne deren Okay.",
       fotoEntfernen: "Entfernen",
       fotoWirdHochgeladen: "Wird hochgeladen …",
       keineFotos: "Noch keine Fotos.",
@@ -1101,6 +1184,8 @@ export const translations = {
       titel: "Add a bar",
       beschreibungstext:
         "Thanks for growing our bar network. Other thirsty folks will thank you.",
+      entwurfZurueck:
+        "Your draft is back – check it, re-add photos if needed and save. Cheers!",
       osmHinweis:
         "We've already filled in some info from OpenStreetMap for you.",
       name: "Name",
@@ -1251,6 +1336,10 @@ export const translations = {
       kneipenBewertet: "Bars rated",
       laenderEingetragen: "Countries added in",
       laenderBewertet: "Countries visited",
+      kneipenEingetragenLeer: "Nothing added yet – add a bar",
+      kneipenBewertetLeer: "Rate your first bar",
+      checkins: "Rounds had",
+      checkinsLeer: "Off to the bar – check in at your first one",
       stammkneipeTitel: "Your local",
       stammkneipeHinweis:
         "Where do you like to go most? We'll then suggest similar bars.",
@@ -1781,6 +1870,11 @@ export const translations = {
       webseiteLabel: "Website",
       instagramLabel: "Instagram",
       fehlerStandort: "Please choose a location on the map.",
+      entwurfTitel: "Almost there – just sign in quickly!",
+      entwurfText: "Your details are saved. Sign in or create an account and you'll pick up right here.",
+      entwurfFotos: "You'll need to select your photos again.",
+      entwurfAnmelden: "Sign in",
+      entwurfRegistrieren: "Create account",
       fehlerKneipentyp: "Please choose at least one venue type.",
       fehlerPreisklasse: "Please choose a price range.",
       bearbeitenTitel: "Edit bar",
@@ -1797,6 +1891,7 @@ export const translations = {
       fotosLabel: "Photos",
       fotoHochladen: "Upload photo",
       fotosHinzufuegen: "Add photos",
+      fotoHinweis: "Please only upload your own photos – and no recognisable people without their okay.",
       fotoEntfernen: "Remove",
       fotoWirdHochgeladen: "Uploading …",
       keineFotos: "No photos yet.",
@@ -1809,6 +1904,48 @@ export const translations = {
     },
     start: {
       motto: "Find the golden tap around the corner.",
+    },
+    benachrichtigungen: {
+      titel: "Notifications",
+      einleitung: "We only get in touch when it's worth it – and you decide what for.",
+      nichtMoeglich:
+        "Notifications don't work on this device. On an iPhone they only work in the installed app: in the browser tap “Share” → “Add to Home Screen”, then open Tappy from there.",
+      hauptschalter: "Allow notifications",
+      diesesGeraetAnmelden: "Also receive them on this device",
+      themen: {
+        nach_besuch: {
+          titel: "After your pub visit",
+          text: "The day after a check-in: “So, how was it last night?” – only if you haven't rated it yet.",
+        },
+        neue_kneipen: {
+          titel: "New bars",
+          text: "Once a week, when new bars have been added to Tappy in your area.",
+        },
+        eigene_eintraege: {
+          titel: "Your entries",
+          text: "When someone rates a bar you added or there's news about your reports.",
+        },
+        feierabend: {
+          titel: "After-work tip",
+          text: "On Fridays around 5 pm, a bar suggestion that suits you.",
+        },
+        neues_bei_tappy: {
+          titel: "What's new at Tappy",
+          text: "When there are bigger updates – at most every two weeks.",
+        },
+      },
+      ebenen: { stadt: "My city", bundesland: "My state", land: "My country" },
+      deineGegend: "Your area:",
+      keineGegend: "No area chosen yet.",
+      gegendUebernehmen: "Use my location",
+      wieStammkneipe: "Same as my local:",
+      regeln: "Never between 11 pm and 10 am, at most one notification a day.",
+      probe: "Send me a test",
+      probeUnterwegs: "Test is on its way – your phone should ping shortly. 🍺",
+      fehler: "Something went wrong. Please try again later.",
+      erlaubnisAbgelehnt:
+        "Your device has blocked notifications. You can allow them again in your browser or app settings.",
+      standortFehlt: "Your location isn't available right now.",
     },
     tresengefluester: {
       titel: "Bar Whispers",
@@ -1917,7 +2054,7 @@ export const translations = {
       ],
       kontaktTitel: "Contact",
       kontaktText: "Questions, feedback, or found a bug? Get in touch:",
-      kontaktEmail: "neetzowr [at] outlook.com",
+      kontaktEmail: "cheers [at] tappy-bar.com",
     },
     impressum: {
       titel: "Legal notice",
@@ -1929,7 +2066,7 @@ export const translations = {
         "Germany",
       ],
       kontaktTitel: "Contact",
-      kontaktZeilen: ["Email: neetzowr [at] outlook.com"],
+      kontaktZeilen: ["Email: cheers [at] tappy-bar.com"],
       verantwortlichTitel: "Responsible for content (§ 18 (2) MStV)",
       verantwortlichZeilen: ["Richard Neetzow", "Warschauer Str. 58A, 10243 Berlin"],
       haftungTitel: "Liability notice",
@@ -1946,7 +2083,7 @@ export const translations = {
       verantwortlicherZeilen: [
         "Richard Neetzow",
         "Warschauer Str. 58A, 10243 Berlin, Germany",
-        "Email: neetzowr [at] outlook.com",
+        "Email: cheers [at] tappy-bar.com",
       ],
       kontoTitel: "Registration and login",
       kontoText: [
@@ -1970,6 +2107,7 @@ export const translations = {
       fotosTitel: "Photos",
       fotosText: [
         "Photos you upload are stored in Supabase storage and remain publicly accessible via their URL as long as the related bar exists.",
+        "Please only upload photos you hold the rights to, and no recognisable people without their consent. We may hide or delete reported photos.",
       ],
       checkinsTitel: "Check-ins",
       checkinsText: [
@@ -1980,6 +2118,34 @@ export const translations = {
       feedbackText: [
         "When you contact us via the feedback form, we store your message, the chosen category, the page you came from, your language setting and your browser identifier (user agent). If you are signed in, your account is linked to the feedback. Providing an email address is optional and only used for follow-up questions.",
         "The data is stored in our database (Supabase). For evaluation, a copy without the email address is stored in a private code repository on GitHub. The legal basis is Art. 6(1)(f) GDPR (legitimate interest in improving Tappy). We delete feedback once it has been dealt with and is no longer needed.",
+      ],
+      hostingTitel: "Hosting and server logs",
+      hostingText: [
+        "Tappy is hosted by Vercel Inc. When you open a page, Vercel processes technically necessary data such as IP address, time, requested page and browser identifier (server logs). These serve secure operation and troubleshooting and are deleted automatically after a short time. Legal basis: Art. 6 (1)(f) GDPR (legitimate interest in a stable and secure service).",
+        "Database, login and file storage are provided by Supabase Inc., email delivery by Resend, Inc. These providers only process data on our behalf.",
+        "To see how often which pages are visited, we use Vercel Web Analytics. It works without cookies and stores nothing in your browser. It counts the page visited, the referring page, country, device type, browser and operating system. To tell visits apart, Vercel derives an encrypted value from your IP address and browser identifier that changes daily; your IP address itself is not stored. We only see aggregated numbers, never individual people. Legal basis is Art. 6(1)(f) GDPR (legitimate interest in improving Tappy).",
+      ],
+      drittlandTitel: "Transfers to the USA",
+      drittlandText: [
+        "Vercel, Supabase, Resend and GitHub are companies based in the USA. Personal data is transferred there on the basis of the EU-US Data Privacy Framework or the EU Commission's standard contractual clauses.",
+      ],
+      speicherTitel: "What Tappy stores in your browser",
+      speicherText: [
+        "Tappy only uses technically necessary storage and no advertising or analytics cookies: a login cookie (to keep you signed in), a cookie for your chosen language and, in your browser's local storage, e.g. whether you have seen the introduction, which suggestions were shown recently and – if you started a bar without signing in – your draft. This stays on your device. Legal basis: § 25 (2) no. 2 TDDDG (strictly necessary for the service you requested).",
+      ],
+      meldenTitel: "Reporting and blocking",
+      meldenText: [
+        "If you report a review, photo or bar, we store the report with its reason, a copy of the reported content and your account. A copy without email address is kept for processing in a non-public code repository on GitHub. Reported content may be hidden or deleted.",
+        "We store whom you block so that you no longer see their content. Only you can see this list. Legal basis: Art. 6 (1)(f) GDPR (protecting users and a respectful community).",
+      ],
+      pushTitel: "Notifications",
+      pushText: [
+        "If you allow notifications in your profile, we store a technical push address for each device (issued by your browser or phone maker) and your choice of what you want to hear about. For “New bars” we also store the area you choose yourself (city, state, country) – we do not store your location. We also record which notification we sent you and when, so nothing arrives twice. Messages are delivered via your browser's or phone's push service (e.g. Google, Apple, Mozilla).",
+        "You can switch notifications off entirely or per topic in your profile at any time; when you do, we delete the device's address. Legal basis: your consent (Art. 6 (1)(a) GDPR).",
+      ],
+      speicherdauerTitel: "How long we keep data",
+      speicherdauerText: [
+        "We keep account data and your entries for as long as your account exists. If you delete your account, your personal data is deleted; bars and photos remain without your name, reviews depending on your choice. We delete resolved reports and feedback once they are no longer needed.",
       ],
       rechteTitel: "Your rights",
       rechteText: [

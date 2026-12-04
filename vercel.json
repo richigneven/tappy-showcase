@@ -3,5 +3,11 @@
     "deploymentEnabled": {
       "feedback": false
     }
-  }
+  },
+  "crons": [
+    {
+      "path": "/api/benachrichtigungen/senden",
+      "schedule": "0 11 * * *"
+    }
+  ]
 }

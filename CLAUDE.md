@@ -121,3 +121,9 @@ Deutsch und testet meist am Handy.
   neue Knöpfe oben rechts platzieren.
 - **Die Ladezeit der Karte** liegt an den Kartenbildern, nicht an den eigenen
   Daten.
+- **`@vercel/analytics` ab Version 1.4** bringt optionale Peer-Abhängigkeiten
+  (Svelte, Vue, Vite 8 …) mit, an denen `npm install` neben Vitest/Vite 5
+  scheitert (ERESOLVE). Deshalb auf `~1.3.2` festgelegt.
+- **Flaggen aus Ländernamen** (`lib/flaggen.ts`): `Intl.DisplayNames` kennt
+  auch veraltete Codes (DD = DDR, SU …) – ohne Ausschlussliste bekäme
+  „Deutschland“ die DDR-Flagge.

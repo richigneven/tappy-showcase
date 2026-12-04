@@ -3,6 +3,9 @@ export type ReverseGeocodeResult = {
   land: string | null;
   // Kurzform "Straße 12, 50667 Köln" (für Vorbefüllung/Anzeige)
   kurzAdresse: string | null;
+  // Für "Neue Kneipen in deiner Stadt/deinem Bundesland"
+  stadt: string | null;
+  bundesland: string | null;
 };
 
 type NominatimAdresse = Record<string, string | undefined>;
@@ -36,8 +39,10 @@ export async function reverseGeocode(
       adresse: data?.display_name ?? null,
       land: data?.address?.country ?? null,
       kurzAdresse: kurzAus(data?.address),
+      stadt: data?.address?.city ?? data?.address?.town ?? data?.address?.village ?? null,
+      bundesland: data?.address?.state ?? null,
     };
   } catch {
-    return { adresse: null, land: null, kurzAdresse: null };
+    return { adresse: null, land: null, kurzAdresse: null, stadt: null, bundesland: null };
   }
 }

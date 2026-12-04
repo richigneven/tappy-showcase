@@ -111,6 +111,9 @@ export default function KneipenFotos({
       )}
 
       {eingeloggt && (
+        <p className="text-xs opacity-60 mb-2">{dict.kneipeDetailExtra.fotoHinweis}</p>
+      )}
+      {eingeloggt && (
         <label className="inline-block text-xs">
           <span className="bg-brass-500 text-bar-950 font-semibold rounded-full px-3 py-1.5 cursor-pointer hover:bg-brass-400 transition-colors inline-block">
             {hochladen
